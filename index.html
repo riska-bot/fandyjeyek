@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lepet bau💖</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg,#0f0f0f,#1f1f1f,#ff4f81);
+      overflow:hidden;
+      color:white;
+      text-align:center;
+    }
+
+    .container{
+      position:relative;
+      z-index:2;
+      padding:30px;
+      animation:muncul 2s ease;
+    }
+
+    h1{
+      font-size:60px;
+      margin-top:20px;
+      text-shadow:0 0 20px pink;
+    }
+
+    p{
+      margin-top:20px;
+      font-size:22px;
+      line-height:35px;
+    }
+
+    .foto{
+      width:220px;
+      height:220px;
+      border-radius:50%;
+      object-fit:cover;
+      border:6px solid white;
+      box-shadow:0 0 30px pink;
+      margin-top:20px;
+      animation: muter 6s linear infinite;
+    }
+
+    .btn{
+      margin-top:30px;
+      padding:15px 40px;
+      border:none;
+      border-radius:40px;
+      background:white;
+      color:#ff4f81;
+      font-size:20px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:scale(1.1);
+      background:pink;
+      color:white;
+    }
+
+    .gallery{
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      flex-wrap:wrap;
+      margin-top:35px;
+    }
+
+    .gallery img{
+      width:120px;
+      height:120px;
+      object-fit:cover;
+      border-radius:20px;
+      border:3px solid white;
+      box-shadow:0 0 15px pink;
+      transition:0.3s;
+    }
+
+    .gallery img:hover{
+      transform:scale(1.1);
+    }
+
+    .love{
+      position:absolute;
+      top:-20px;
+      color:pink;
+      animation:jatuh linear forwards;
+    }
+
+    @keyframes jatuh{
+      to{
+        transform:translateY(110vh);
+        opacity:0;
+      }
+    }
+
+    @keyframes muncul{
+      from{
+        opacity:0;
+        transform:translateY(50px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes muter{
+      100%{
+        transform:rotate(360deg);
+      }
+    }
+
+    .countdown{
+      margin-top:25px;
+      font-size:28px;
+      color:#ffd6e7;
+      text-shadow:0 0 10px pink;
+    }
+
+    .gift{
+      margin-top:30px;
+      font-size:80px;
+      cursor:pointer;
+      animation:lompat 1s infinite;
+    }
+
+    @keyframes lompat{
+      50%{
+        transform:translateY(-10px);
+      }
+    }
+
+    .hidden{
+      display:none;
+      margin-top:20px;
+      font-size:25px;
+      color:#fff0f5;
+    }
+
+  </style>
+</head>
+<body>
+
+<audio autoplay loop>
+  <!-- GANTI LAGU -->
+  <source src="lagu.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+  <!-- FOTO UTAMA -->
+  <img src="foto.jpg" class="foto">
+
+  <h1>Happy Birthday 🎂💖</h1>
+
+  <p>
+    selamat ulang tahun yaa 🥺💖<br>
+    semoga panjang umur, sehat terus,<br>
+    bahagia selalu, dan semua impian kamu tercapai ✨
+  </p>
+
+  <div class="countdown" id="countdown"></div>
+
+  <button class="btn" onclick="love()">
+    pencet akuu 💕
+  </button>
+
+  <div class="gift" onclick="bukaKado()">
+    🎁
+  </div>
+
+  <div class="hidden" id="surprise">
+    i love youu 💖✨
+  </div>
+
+  <!-- FOTO GALERI -->
+  <div class="gallery">
+    <img src="1.jpg">
+    <img src="2.jpg">
+    <img src="3.jpg">
+    <img src="4.jpg">
+  </div>
+
+</div>
+
+<script>
+
+  // HUJAN LOVE
+  function buatLove(){
+    const love = document.createElement("div");
+    love.classList.add("love");
+    love.innerHTML = "💖";
+
+    love.style.left = Math.random()*100 + "vw";
+    love.style.fontSize = Math.random()*30 + 15 + "px";
+    love.style.animationDuration = Math.random()*3 + 2 + "s";
+
+    document.body.appendChild(love);
+
+    setTimeout(()=>{
+      love.remove();
+    },5000);
+  }
+
+  setInterval(buatLove,200);
+
+  // TOMBOL
+  function love(){
+    alert("makasih udah lahir di dunia ini 💖");
+  }
+
+  // KADO
+  function bukaKado(){
+    document.getElementById("surprise").style.display="block";
+  }
+
+  // COUNTDOWN
+  const target = new Date("May 20, 2026 00:00:00").getTime();
+
+  const x = setInterval(function(){
+
+    const now = new Date().getTime();
+    const distance = target - now;
+
+    const days = Math.floor(distance / (1000*60*60*24));
+
+    document.getElementById("countdown").innerHTML =
+    "ultah lagi: " + days + " hari 🎉";
+
+  },1000);
+
+</script>
+
+</body>
+</html>
